@@ -1,0 +1,14 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Pass X-Api-Key through to PHP (required when using mod_rewrite)
+RewriteRule .* - [E=HTTP_X_API_KEY:%{HTTP:X-Api-Key}]
+
+# Serve real files/directories as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route everything else through index.php
+RewriteRule ^ index.php [L]
